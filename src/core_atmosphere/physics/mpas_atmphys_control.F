@@ -304,7 +304,8 @@
       '     setting cloud fraction to config_radt_cld_scheme = cld_tempo'
     call physics_message(mpas_err_message)
     config_radt_cld_scheme = "cld_tempo"
-    if ((config_pbl_scheme == 'bl_mynn') .and. (config_mynn_cloudpdf .ge. 0)) then
+    if ((config_pbl_scheme == 'bl_mynn' .or. config_pbl_scheme == 'bl_mynnedmf') .and. &
+        (config_mynn_cloudpdf .ge. 0)) then
        write(mpas_err_message,'(A,A20)') &
       '     setting config_mynn_cloudpdf to -2 when using tempo prognostic clouds'
        call physics_message(mpas_err_message)
