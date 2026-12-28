@@ -26,7 +26,7 @@
  use mpas_atmphys_interface
  use mpas_atmphys_sfc_diagnostics,only: atmphys_sfc_diagnostics
  use mpas_atmphys_update
- use mpas_atmphys_vars, only: l_camlw,l_conv,l_radtlw,l_radtsw,do_chemistry
+ use mpas_atmphys_vars, only: l_camlw,l_conv,l_radtlw,l_radtsw,l_diags,do_chemistry
  use mpas_timer
 
  implicit none
@@ -219,8 +219,11 @@
     end do
 !$OMP END PARALLEL DO
 
-    !call to cloud scheme:
-    if(l_radtlw .or. l_radtsw) then
+    !call to cloud scheme: on radiation steps, and also on steps that end at a diagnostic or
+    !history output time (l_diags), so that the cloud fraction written to output (cldfrac and the
+    !cldfrac_*_UPP diagnostics) is current when output is more frequent than radiation:
+    if(l_radtlw .or. l_radtsw .or. &
+       (l_diags .and. (config_radt_sw_scheme.ne.'off' .or. config_radt_lw_scheme.ne.'off'))) then
        call allocate_cloudiness(block%configs)
 !$OMP PARALLEL DO
        do thread=1,nThreads
