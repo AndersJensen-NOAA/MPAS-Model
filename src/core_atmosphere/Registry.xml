@@ -3329,6 +3329,10 @@
                      description="accumulated total grid-scale freezing rain"
                      packages="mp_tempo_in"/>
 
+                <var name="frainnc_ice" type="real" dimensions="nCells Time" units="mm"
+                     description="accumulated ice accretion from grid-scale freezing rain on an elevated horizontal surface (FRAM precipitation-rate ratio)"
+                     packages="mp_tempo_in"/>
+
                 <var name="snownc" type="real" dimensions="nCells Time" units="mm"
                      description="accumulated grid-scale precipitation of snow"
                      packages="mp_thompson_in;mp_thompson_aers_in;mp_wsm6_in;mp_nssl2m_in;mp_tempo_in"/>
@@ -4552,6 +4556,9 @@
 
                 <var name="frainnc" type="real" dimensions="nCells Time" units="mm"
                      description="accumulated total grid-scale freezing rain"/>
+
+                <var name="frainnc_ice" type="real" dimensions="nCells Time" units="mm"
+                     description="accumulated ice accretion from grid-scale freezing rain on an elevated horizontal surface (FRAM precipitation-rate ratio)"/>
 
                 <var name="sr" type="real" dimensions="nCells Time" units="unitless"
                      description="time-step ratio of frozen versus total grid-scale precipitation"/>

@@ -213,6 +213,7 @@
           if(.not.allocated(refl10cm_p)  ) allocate(refl10cm_p(ims:ime,kms:kme,jms:jme) )
           if(.not.allocated(refl10cm_1km_p)  ) allocate(refl10cm_1km_p(ims:ime,jms:jme) )
           if(.not.allocated(frainnc_p) ) allocate(frainnc_p(ims:ime,jms:jme) )
+          if(.not.allocated(frainnc_ice_p) ) allocate(frainnc_ice_p(ims:ime,jms:jme) )
           if(.not.allocated(max_hail_diameter_sfc_p) ) allocate(max_hail_diameter_sfc_p(ims:ime,jms:jme) )
           if(.not.allocated(max_hail_diameter_column_p) ) allocate(max_hail_diameter_column_p(ims:ime,jms:jme) )
 
@@ -393,6 +394,7 @@
           if(allocated(refl10cm_p)  ) deallocate(refl10cm_p  )
           if(allocated(refl10cm_1km_p)) deallocate(refl10cm_1km_p)
           if(allocated(frainnc_p) ) deallocate(frainnc_p)
+          if(allocated(frainnc_ice_p) ) deallocate(frainnc_ice_p)
           if(allocated(max_hail_diameter_sfc_p) ) deallocate(max_hail_diameter_sfc_p)
           if(allocated(max_hail_diameter_column_p) ) deallocate(max_hail_diameter_column_p)
 
@@ -675,6 +677,7 @@
                tempo_driver_diags%graupel_liquid_equiv_precip(i,j)
             sr_p(i,j) = tempo_driver_diags%frozen_fraction(i,j)
             frainnc_p(i,j) = frainnc_p(i,j) + tempo_driver_diags%frz_rain_precip(i,j)
+            frainnc_ice_p(i,j) = frainnc_ice_p(i,j) + tempo_driver_diags%frz_rain_ice(i,j)
             max_hail_diameter_sfc_p(i,j) = tempo_driver_diags%max_hail_diameter_sfc(i,j)
             max_hail_diameter_column_p(i,j) = tempo_driver_diags%max_hail_diameter_column(i,j)
             do k = kts, kte
@@ -947,6 +950,7 @@
           graupelnc_p(i,j)  = 0._RKIND
           sr_p(i,j)         = 0._RKIND
           frainnc_p(i,j)    = 0._RKIND
+          frainnc_ice_p(i,j) = 0._RKIND
        enddo
        enddo
 
@@ -999,7 +1003,7 @@
  real(kind=RKIND),dimension(:),pointer:: prate_max
  real(kind=RKIND),dimension(:),pointer:: graupelnc,rainnc,snownc
  real(kind=RKIND),dimension(:),pointer:: graupelncv,rainncv,snowncv,sr
- real(kind=RKIND),dimension(:),pointer:: frainnc
+ real(kind=RKIND),dimension(:),pointer:: frainnc,frainnc_ice
  real(kind=RKIND),dimension(:),pointer:: ave_prate_1min,ave_prate_5min,ave_prate_10min
  real(kind=RKIND),dimension(:,:),allocatable,save:: rolling_precip
 
@@ -1125,6 +1129,7 @@
 
     case ("mp_tempo")
        call mpas_pool_get_array(diag_physics,'frainnc',frainnc)
+       call mpas_pool_get_array(diag_physics,'frainnc_ice',frainnc_ice)
 
        do j = jts,jte
        do i = its,ite
@@ -1139,6 +1144,7 @@
 
           !accumulated freezing rain precipitation:
           frainnc(i)    = frainnc(i) + frainnc_p(i,j)
+          frainnc_ice(i) = frainnc_ice(i) + frainnc_ice_p(i,j)
        enddo
        enddo
 

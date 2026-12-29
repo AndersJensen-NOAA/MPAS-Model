@@ -397,7 +397,8 @@
     nwfa2d_p
 
  real(kind=RKIND),dimension(:,:),allocatable:: &
-    frainnc_p
+    frainnc_p,        &!
+    frainnc_ice_p
 
  integer:: & 
     has_reqc,         &!
